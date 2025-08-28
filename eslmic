@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إسلامي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: "Amiri", serif;
+    margin: 0;
+    padding: 0;
+    background: #f3f8f4;
+    color: #222;
+    display: flex;
+    height: 100vh;
+  }
+
+  /* القائمة الجانبية كشبكة */
+  nav#mainMenu {
+    width: 220px;
+    background: #0a6640;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* عمودين */
+    grid-auto-rows: minmax(60px, auto);
+    gap: 0.5rem;
+    padding: 0.5rem;
+    overflow-y: auto;
+  }
+
+  nav#mainMenu .card {
+    margin: 0;
+    padding: 0.8rem;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+  }
+  nav#mainMenu .card:hover {
+    transform: translateY(-3px);
+    background: #0d8256;
+  }
+
+  /* محتوى الأقسام */
+  main {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background: #2ecc71; /* خلفية أخضر جذاب */
+    border-radius: 12px;
+    margin: 0.5rem;
+  }
+
+  section {
+    display: none;
+    padding: 1rem;
+    color: white;
+    border-radius: 12px;
+    background: rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+  }
+
+  button {
+    padding: 0.6rem 1.2rem;
+    margin-top: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    color: #222;
+    font-weight: bold;
+  }
+
+  button:hover {
+    opacity: 0.8;
+  }
+
+  footer {
+    text-align: center;
+    padding: 0.8rem;
+    background: #0a6640;
+    color: white;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    body {
+      flex-direction: column;
+    }
+    nav#mainMenu {
+      width: 100%;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- القائمة الجانبية -->
+<nav id="mainMenu">
+  <div class="card" onclick="openSection('quran')">📖 القرآن الكريم</div>
+  <div class="card" onclick="openSection('prayer')">🕌 أوقات الصلاة</div>
+  <div class="card" onclick="openSection('azkar')">🤲 الأذكار</div>
+  <div class="card" onclick="openSection('sebha')">🧮 السبحة</div>
+  <div class="card" onclick="openSection('qibla')">🧭 بوصلة القبلة</div>
+  <div class="card" onclick="openSection('dreams')">🛌 تفسير الأحلام</div>
+  <div class="card" onclick="openSection('books')">📚 كتب إسلامية</div>
+  <div class="card" onclick="openSection('hadith')">📜 الأحاديث</div>
+  <div class="card" onclick="openSection('fatwa')">⚖️ الفتاوى</div>
+  <div class="card" onclick="openSection('articles')">📝 مقالات دينية</div>
+  <div class="card" onclick="showHijri()">📅 التاريخ الهجري</div>
+</nav>
+
+<!-- محتوى الأقسام -->
+<main>
+  <section id="quran">
+    <h2>📖 القرآن الكريم</h2>
+    <p>مثال: (الفاتحة)</p>
+    <p>بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ...</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="prayer">
+    <h2>🕌 أوقات الصلاة</h2>
+    <p id="prayerTimes">جاري الحساب ...</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="azkar">
+    <h2>🤲 الأذكار</h2>
+    <p>سُبْحَانَ اللهِ وَبِحَمْدِهِ</p>
+    <p>الْحَمْدُ للهِ</p>
+    <p>اللَّهُ أَكْبَرُ</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="sebha">
+    <h2>🧮 السبحة الإلكترونية</h2>
+    <p id="count">0</p>
+    <button onclick="tasbeeh()">تسبيح</button>
+    <button onclick="resetSebha()">إعادة التصفير</button>
+    <br><br>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="qibla">
+    <h2>🧭 بوصلة القبلة</h2>
+    <p>اتجه نحو الكعبة (مكة المكرمة)</p>
+    <p id="qiblaDir">زاوية القبلة: ...</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="dreams">
+    <h2>🛌 تفسير الأحلام</h2>
+    <p>مثال: رؤية الماء الصافي تدل على الخير والرزق.</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="books">
+    <h2>📚 كتب إسلامية</h2>
+    <ul>
+      <li>رياض الصالحين - الإمام النووي</li>
+      <li>زاد المعاد - ابن القيم</li>
+      <li>تفسير ابن كثير</li>
+      <li>الفقه الإسلامي وأدلته - الدكتور وهبة الزحيلي</li>
+    </ul>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="hadith">
+    <h2>📜 الأحاديث</h2>
+    <p>مثال: عن أبي هريرة رضي الله عنه قال: قال رسول الله ﷺ...</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="fatwa">
+    <h2>⚖️ الفتاوى</h2>
+    <p>مثال: حكم صيام القضاء في رمضان...</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+
+  <section id="articles">
+    <h2>📝 مقالات دينية</h2>
+    <p>مثال: فضل الصدقة على المحتاجين...</p>
+    <button onclick="closeSection()">🔙 رجوع</button>
+  </section>
+</main>
+
+<footer>© 2025 - إسلامي</footer>
+
+<script>
+  function openSection(id) {
+    document.querySelectorAll("main section").forEach(sec => sec.style.display = "none");
+    document.getElementById(id).style.display = "block";
+  }
+  function closeSection() {
+    document.querySelectorAll("main section").forEach(sec => sec.style.display = "none");
+  }
+
+  // السبحة
+  let count = localStorage.getItem("tasbeehCount") || 0;
+  document.getElementById("count").innerText = count;
+  function tasbeeh() {
+    count++;
+    localStorage.setItem("tasbeehCount", count);
+    document.getElementById("count").innerText = count;
+  }
+  function resetSebha() {
+    count = 0;
+    localStorage.setItem("tasbeehCount", count);
+    document.getElementById("count").innerText = count;
+  }
+
+  // التاريخ الهجري
+  function showHijri() {
+    let today = new Date();
+    let hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {day:"numeric", month:"long", year:"numeric"}).format(today);
+    alert("📅 التاريخ الهجري: " + hijri + "\n📆 الميلادي: " + today.toLocaleDateString("ar-EG"));
